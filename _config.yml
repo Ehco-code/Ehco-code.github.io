@@ -8,8 +8,8 @@ permalink: /posts/:title/
 giscus:
   repo: Ehco-code/Ehco-code.github.io
   repo_id: R_kgDOWWo59A
-  category:
-  category_id:
+  category: Announcements
+  category_id: DIC_kwDOWWo59M4DNrW5
 
 defaults:
   - scope:
