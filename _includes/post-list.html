@@ -3,10 +3,7 @@
   {% for post in include.posts %}
   <li>
     <article class="post-entry">
-      <div class="metadata">
-        {% if post.category %}<span class="category">{{ post.category | escape }}</span>{% endif %}
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
-      </div>
+      {% include post-meta.html post=post %}
       <{{ include.heading }}><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ include.heading }}>
       {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
     </article>

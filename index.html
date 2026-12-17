@@ -20,9 +20,26 @@ layout: default
     {% include post-list.html posts=latest heading='h3' %}
   </section>
 
-  <aside class="about-card" aria-labelledby="about-blog">
-    <h2 id="about-blog">关于本站</h2>
-    <p>Ehco 的个人博客，收录技术笔记、教程和项目复盘。</p>
-    <a href="{{ '/about/' | relative_url }}">了解本站 <span aria-hidden="true">→</span></a>
+  <aside class="home-sidebar" aria-label="博客栏目">
+    {% if site.categories.size > 0 %}
+    <section class="sidebar-card" aria-labelledby="sidebar-categories">
+      <h2 id="sidebar-categories">文章分类</h2>
+      <ul class="category-links">
+        {% for group in site.categories %}
+        <li>
+          <a href="{{ '/categories/' | relative_url }}#category-{{ group[0] | url_encode | url_encode }}">
+            <span>{{ group[0] | escape }}</span>
+            <small>{{ group[1].size }} 篇</small>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    <section class="sidebar-card about-card" aria-labelledby="about-blog">
+      <h2 id="about-blog">关于本站</h2>
+      <p>Ehco 的个人博客，收录技术笔记、教程和项目复盘。</p>
+      <a href="{{ '/about/' | relative_url }}">了解本站 <span aria-hidden="true">→</span></a>
+    </section>
   </aside>
 </div>

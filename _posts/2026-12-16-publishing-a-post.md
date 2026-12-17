@@ -22,6 +22,8 @@ category: 学习笔记
 从这里开始写正文。
 ```
 
+站点会自动把这篇文章归入「学习笔记」，并更新首页侧栏和[文章分类]({{ '/categories/' | relative_url }})。
+
 ## 提交并确认上线
 
 写完后点 **Commit changes**，提交到 `main`。打开仓库的 **Actions** 查看部署状态，部署成功后刷新[文章归档]({{ '/archives/' | relative_url }})，再点开文章检查标题、正文和链接。

@@ -1,0 +1,26 @@
+{% assign giscus = site.giscus %}
+<section class="comments-section" id="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">评论区</h2>
+  {% if giscus.category_id and giscus.category_id != empty %}
+    <p class="comments-note">使用 GitHub 登录后即可留言和回复。</p>
+    <div class="giscus"></div>
+    <script src="https://giscus.app/client.js"
+            data-repo="{{ giscus.repo | escape }}"
+            data-repo-id="{{ giscus.repo_id | escape }}"
+            data-category="{{ giscus.category | escape }}"
+            data-category-id="{{ giscus.category_id | escape }}"
+            data-mapping="pathname"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="light"
+            data-lang="zh-CN"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async></script>
+    <noscript><p class="comments-note">请启用 JavaScript，或打开 <a href="https://github.com/{{ giscus.repo | escape }}/discussions">GitHub Discussions</a>。</p></noscript>
+  {% else %}
+    <p class="comments-note">评论区暂未开启。</p>
+  {% endif %}
+</section>

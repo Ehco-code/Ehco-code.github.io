@@ -5,6 +5,12 @@ lang: zh-CN
 timezone: America/Los_Angeles
 permalink: /posts/:title/
 
+giscus:
+  repo: Ehco-code/Ehco-code.github.io
+  repo_id: R_kgDOWWo59A
+  category:
+  category_id:
+
 defaults:
   - scope:
       path: ""

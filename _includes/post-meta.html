@@ -1,0 +1,6 @@
+<div class="metadata">
+  {% for category in include.post.categories %}
+    <a class="category" href="{{ '/categories/' | relative_url }}#category-{{ category | url_encode | url_encode }}">{{ category | escape }}</a>
+  {% endfor %}
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+</div>

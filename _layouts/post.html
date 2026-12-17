@@ -5,13 +5,11 @@ layout: default
   <a class="back-link" href="{{ '/archives/' | relative_url }}"><span aria-hidden="true">←</span> 文章归档</a>
 
   <header class="reading-header">
-    <div class="metadata">
-      {% if page.category %}<span class="category">{{ page.category | escape }}</span>{% endif %}
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
-    </div>
+    {% include post-meta.html post=page %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}<p class="reading-summary">{{ page.description | escape }}</p>{% endif %}
   </header>
 
   <div class="prose">{{ content }}</div>
+  {% include comments.html %}
 </article>

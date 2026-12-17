@@ -1,0 +1,35 @@
+---
+layout: default
+title: 文章分类
+description: 按主题浏览 Ehco 的博客文章。
+permalink: /categories/
+---
+<div class="reading-page">
+  <header class="reading-header archive-header">
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+
+  {% if site.categories.size > 0 %}
+  <nav aria-label="跳到分类">
+    <ul class="category-index">
+      {% for group in site.categories %}
+      <li>
+        <a class="category" href="#category-{{ group[0] | url_encode | url_encode }}">
+          {{ group[0] | escape }} <small>{{ group[1].size }} 篇</small>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {% for group in site.categories %}
+  <section class="category-group" id="category-{{ group[0] | url_encode }}" aria-labelledby="heading-{{ group[0] | url_encode }}" tabindex="-1">
+    <h2 id="heading-{{ group[0] | url_encode }}">{{ group[0] | escape }} <small>{{ group[1].size }} 篇</small></h2>
+    {% assign category_posts = group[1] %}
+    {% include post-list.html posts=category_posts heading='h3' %}
+  </section>
+  {% endfor %}
+  {% else %}
+  <p class="empty-list">发布带分类的文章后，这里会显示对应分类。</p>
+  {% endif %}
+</div>
