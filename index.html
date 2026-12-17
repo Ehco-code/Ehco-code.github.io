@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="intro" aria-labelledby="blog-title">
+  <div class="intro-content">
+    <h1 id="blog-title">{{ site.title | escape }}</h1>
+    <p>记录技术学习、项目实践和解决问题的过程。</p>
+    <a class="primary-link" href="{{ '/archives/' | relative_url }}">浏览文章 <span aria-hidden="true">↗</span></a>
+  </div>
+  <img class="intro-image" src="{{ '/assets/study-desk.webp' | relative_url }}" alt="" width="1200" height="800" fetchpriority="high">
+</section>
+
+<div class="home-grid">
+  <section aria-labelledby="latest-posts">
+    <div class="section-title">
+      <h2 id="latest-posts">最新文章</h2>
+      <a href="{{ '/archives/' | relative_url }}">查看全部 <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign latest = site.posts | slice: 0, 5 %}
+    {% include post-list.html posts=latest heading='h3' %}
+  </section>
+
+  <aside class="about-card" aria-labelledby="about-blog">
+    <h2 id="about-blog">关于本站</h2>
+    <p>Ehco 的个人博客，收录技术笔记、教程和项目复盘。</p>
+    <a href="{{ '/about/' | relative_url }}">了解本站 <span aria-hidden="true">→</span></a>
+  </aside>
+</div>

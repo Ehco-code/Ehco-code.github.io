@@ -1,0 +1,16 @@
+title: Ehco 的博客
+description: 技术笔记、项目复盘与解决问题的过程。
+url: https://ehco-code.github.io
+lang: zh-CN
+timezone: America/Los_Angeles
+permalink: /posts/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
